@@ -2,7 +2,7 @@
 
 English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/UNINSTALL.zh.md)
 
-How to remove **dsh-kingdee** from a DSH profile.
+Remove **dsh-kingdee** 0.23.0 from a DSH profile.
 
 ## 1. Remove the bundle
 
@@ -10,7 +10,7 @@ How to remove **dsh-kingdee** from a DSH profile.
 dsh plugin --profile web remove dsh-kingdee
 ```
 
-This removes the npm package and its composition layer, unregistering the `kingdee_*` tools. `--profile <name>` must precede `remove`. It also removes the bundle from `dsh.profile.bundles`; no separate disable step is needed.
+This removes the npm package and its composition layer, and unregisters the `kingdee_*` tools. `--profile <name>` must come before `remove`. The command also removes the bundle from `dsh.profile.bundles`; no separate disable step is needed.
 
 ## 2. Remove your configuration
 
@@ -39,12 +39,12 @@ set DSH_KINGDEE_PASSWORD=
 set DSH_KINGDEE_APP_SECRET=
 ```
 
-If the values are in the DSH credential store, delete the same reference names from `$DSH_HOME/.credentials.yaml`; it has no CLI verb.
+If the values are in the DSH credential store, delete the same reference names from `$DSH_HOME/.credentials.yaml`; the store has no CLI verb.
 
 ## 4. Restart
 
-Stop and start the DSH process (relaunch the app or host); there is no restart verb. After the restart the `kingdee_*` tools are gone.
+Stop and start the DSH process (relaunch the app or host); there is no restart subcommand. After the restart the `kingdee_*` tools are gone.
 
 ## What stays
 
-Logs and cached sessions may still record past calls; remove them if policy requires. For a Git checkout, delete the repository directory (e.g. `dsh-kingdee/`) afterwards; this does not edit the DSH profile.
+Logs and cached sessions may still record past calls; remove them if policy requires. For a Git checkout, delete the repository directory (e.g. `dsh-kingdee/`) afterwards; this does not change the DSH profile.

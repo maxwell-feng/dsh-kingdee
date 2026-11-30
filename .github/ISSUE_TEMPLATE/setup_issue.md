@@ -1,13 +1,13 @@
 ---
 name: Setup or configuration problem
-about: Install, credential, network or SSRF trouble before the first working call.
+about: Report install, credential, network or SSRF problems before the first successful call.
 title: "[Setup] "
 labels: ["setup", "question"]
 assignees: ""
 ---
 
 ## Summary
-> One sentence on what fails during install, configuration or login.
+> Describe what fails during install, configuration or login.
 
 ## Where it fails
 - [ ] Adding or enabling the plugin in the DSH profile
@@ -46,7 +46,7 @@ assignees: ""
 ```
 
 ## What you already checked
-- [ ] Credentials use the exact reference key in config
+- [ ] The credential reference in config matches the stored key
 - [ ] The tenant host passes the literal-host filter (not localhost, loopback or a private literal; DNS is not resolved; see CONFIG.md)
 - [ ] `mock` mode works, so the plugin itself loads
 - [ ] DNS and any proxy in front of DSH can reach the tenant host

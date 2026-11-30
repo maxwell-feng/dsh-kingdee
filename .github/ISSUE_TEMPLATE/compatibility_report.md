@@ -7,7 +7,7 @@ assignees: ""
 ---
 
 ## Summary
-> One sentence: does the plugin work here, or where does it fail?
+> One sentence: does the plugin work in this tenant, and if not, where does it fail?
 
 ## Outcome
 - [ ] Everything I tried works
@@ -34,8 +34,8 @@ assignees: ""
 ## Result
 > Tools called and results; paste any `kd/*` error code or Kingdee `Message` (redacted).
 
-## Relevant `acctId` / form ids (the login payload key is `acctID`)
-> Name any form or base-data entity that behaves differently here.
+## Relevant `acctId` / form ids
+> Note: the login payload key is `acctID`. Name any form or base-data entity that behaves differently here.
 
 ## Reference
 > Related `docs/RELEASE.md` or README known-limitations entries.

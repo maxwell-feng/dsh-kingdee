@@ -1,6 +1,6 @@
 ---
 name: Documentation issue
-about: Doc contradicts code, translation is wrong, or link is broken.
+about: Report a doc that contradicts code, a wrong translation or a broken link.
 title: "[Docs] "
 labels: ["documentation"]
 assignees: ""

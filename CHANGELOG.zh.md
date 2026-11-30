@@ -4,6 +4,31 @@
 
 **dsh-kingdee** 的所有关键版本演进记录均归档于此。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，并严格遵循 [语义化版本规范](https://semver.org/lang/zh-CN/)。
 
+## [0.23.0] - 2026-12-01
+
+**对齐 DeepSeek Harness 0.2.3-alpha.3** —— 依赖与文档更新，插件 API、配置字段和账套行为不变。
+
+### 变更
+
+- 全部 `@deepseek-ai/dsh-*` 开发依赖由 `0.2.3-alpha.2` 升至 `0.2.3-alpha.3`。
+- `@deepseek-ai/cordis` 升至 `4.2.0-alpha.2`，`@deepseek-ai/schemastery` 升至 `3.20.0-alpha.2`。
+- `@deepseek-ai/dsh-client-ui-slots` 的类型引用改用 `/client` 入口。
+- `engines.dsh` 保持 `>=0.1.7-alpha.2 <0.3.0`，`engines.node` 保持 `^24.22.3 || >=26.13.1`。
+- 重新生成锁文件，并按新包集合刷新工作区供应链豁免。
+
+### 文档
+
+- 中英文指南改为简洁、平实的写法。
+- 当前版本与 DSH 基线引用更新为 `0.23.0` / `0.2.3-alpha.3`。
+- 修正列表缩进、表格顺序和中文语序。
+
+### 验证
+
+- `pnpm typecheck` 无错误。
+- `pnpm build` 构建干净，含浏览器 bundle。
+- `pnpm test`：15 项测试通过。
+- `node scripts/check-docs-language.ts` 通过。
+- 未做真实 profile 启动或金蝶账套联调验证。
 
 ## [0.22.0] - 2026-11-24
 
@@ -600,8 +625,6 @@
 - 在 `INSTALL.md` / `INSTALL.zh.md` 与 `README.md` / `README.zh.md` 中补充跨平台密钥配置说明 —— Linux/macOS 的 `export`、Windows PowerShell 的 `$env:`、Windows CMD 的 `set` / `setx`，以及 DSH 凭据存储。
 - 许可证由 MIT 变更为**专有许可（保留所有权利）**，仓库仅供阅读/评估：未经所有者事先书面许可，禁止在整体或部分上复制、复刻/fork、再托管、再发布、修改或制作衍生作品。**该授权已在 `0.5.0` 中撤销，并恢复为 MIT 许可证。**
 
-
-
 ## [0.1.0] - 2026-09-01
 
 初始发布。
@@ -630,6 +653,7 @@
 - 平台插件层（服务端 C# 表单/列表插件、UI 布局）**无法**经 WebAPI 触达，已在 `kingdee-bos` 技能中明确记录该边界。
 - DSH host/插件半区需在 DSH profile 内编译（其 `@deepseek-ai/*` peer 在其中解析）；仅 `kd-core` 可独立构建与测试。
 
+[0.23.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.23.0
 [0.22.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.22.0
 [0.21.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.21.0
 [0.20.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.20.0
