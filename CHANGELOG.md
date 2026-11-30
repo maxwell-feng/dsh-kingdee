@@ -4,6 +4,32 @@ English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/CHANGE
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
+## [0.23.0] - 2026-12-01
+
+**DeepSeek Harness 0.2.3-alpha.3 alignment** — dependency and documentation release. Plugin API, configuration fields and tenant behavior are unchanged.
+
+### Changed
+
+- Moved every `@deepseek-ai/dsh-*` devDependency from `0.2.3-alpha.2` to `0.2.3-alpha.3`.
+- Moved `@deepseek-ai/cordis` to `4.2.0-alpha.2` and `@deepseek-ai/schemastery` to `3.20.0-alpha.2`.
+- Switched the `@deepseek-ai/dsh-client-ui-slots` type reference to the `/client` entry.
+- Kept `engines.dsh` at `>=0.1.7-alpha.2 <0.3.0`; `engines.node` stays `^24.22.3 || >=26.13.1`.
+- Refreshed the lockfile and workspace supply-chain exemption for the new package set.
+
+### Documentation
+
+- Rewrote the English and Chinese guides in plain, concise language.
+- Updated current-version and DSH-baseline references to `0.23.0` / `0.2.3-alpha.3`.
+- Fixed list indentation, table order and Chinese word order.
+
+### Verification
+
+- `pnpm typecheck` clean.
+- `pnpm build` clean, including the browser bundle.
+- `pnpm test`: 15 tests passing.
+- `node scripts/check-docs-language.ts` clean.
+- No live profile boot or Kingdee tenant verification was performed.
+
 ## [0.22.0] - 2026-11-24
 
 **DeepSeek Harness 0.2.3-alpha.2 alignment** — dependency, Node.js-requirement and docs release. Plugin API, config fields and tenant behavior are unchanged; `validateConfig` now raises `kd/invalid-config`. Tenant compatibility is unchanged: Kingdee Cloud Starry Sky V9.1 Enterprise, compatible with V9.0/V8.x.
@@ -610,6 +636,7 @@ Initial release.
 - The platform-plugin layer (server-side C# form/list plugins, UI layout) is **not** reachable through the WebAPI and is documented as an explicit boundary in the `kingdee-bos` skill.
 - The DSH host/plugin half is compiled inside a DSH profile (its `@deepseek-ai/*` peers resolve there); only `kd-core` is built and tested standalone.
 
+[0.23.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.23.0
 [0.22.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.22.0
 [0.21.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.21.0
 [0.20.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.20.0

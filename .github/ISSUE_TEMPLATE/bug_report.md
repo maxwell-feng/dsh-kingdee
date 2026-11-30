@@ -1,13 +1,13 @@
 ---
 name: Bug report
-about: Report a defect for diagnosis and repair.
+about: Report a bug so it can be reproduced and fixed.
 title: "[Bug] "
 labels: ["bug"]
 assignees: ""
 ---
 
 ## Summary
-> One sentence on the issue. If the plugin never loads or cannot log in, use the setup template.
+> Describe the issue in one sentence. If the plugin never loads or cannot log in, use the setup template.
 
 ## Steps to reproduce
 1. …

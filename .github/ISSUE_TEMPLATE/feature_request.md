@@ -7,7 +7,7 @@ assignees: ""
 ---
 
 ## Description
-> One sentence on the feature you want.
+> Describe the feature you want in one sentence.
 
 ## Motivation
 > Why is it needed and what problem does it solve?

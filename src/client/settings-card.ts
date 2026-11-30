@@ -37,7 +37,7 @@ import type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
 // the map here so `ctx.locale.bind('settings.kingdee')` and the
 // `locale:` declared on each slot entry type-check without touching the
 // section package's dictionary.
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     /** The Kingdee card's own copy. */
     'settings.kingdee': 'kingdeeTitle' | 'kingdeeDescription'

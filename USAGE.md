@@ -2,33 +2,42 @@
 
 English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/USAGE.zh.md)
 
-This guide covers all `kingdee_*` tools in `dsh-kingdee` 0.22.0 (DSH baseline 0.2.3-alpha.2); each a thin typed wrapper over a `KdClient` operation in `src/kd-core/`.
+Reference for all `kingdee_*` tools in `dsh-kingdee` 0.23.0 (DSH baseline 0.2.3-alpha.3).
 
 ## Conventions
 
-- Every tool returns a normalized value as compact JSON (output schema `type: 'json'`).
-- A Kingdee `IsSuccess=false` response becomes `kd/business-error` or `kd/auth-failed`; client-side failures use `kd/invalid-config`, `kd/network`, `kd/timeout` or `kd/unknown`.
-- Credentials are resolved per operation, so a rotation reaches the next call without a restart.
-- Business operations log in implicitly; the session is sent on every business call as both a bare `kdservice-sessionid` header and a `Cookie` (`kdservice-sessionid=…; kdsvc=…`). No `KDAuthentication` header is used.
-- `kingdee_list_datacenters` is the exception: it calls the data-center service directly and works without an existing session.
-- The login stubs return `{"LoginResultType": 1}`, not the `Result` / `IsSuccess` business envelope. A non-`1` value surfaces as `kd/auth-failed`.
-- `formId` is the Kingdee form id, e.g. `SAL_SaleOrder`.
-- Workflow tools accept `ids` or `numbers` (e.g. `SO-20260901`); `kingdee_view` accepts `id` or `number`. From `9.1.0.20250807`, `Delete` returns a trustworthy `Number` in its success entities.
+- Every tool returns normalized JSON (`type: 'json'`).
+- A Kingdee `IsSuccess=false` response becomes `kd/business-error`; a login refusal becomes `kd/auth-failed`; client-side failures use `kd/invalid-config`, `kd/network`, `kd/timeout` or `kd/unknown`.
+- Credentials resolve per operation, so a rotation reaches the next call without a restart.
+- Business calls log in automatically and send `kdservice-sessionid` as both a header and a cookie. `kingdee_list_datacenters` calls the data-center service directly and needs no session.
+- `formId` is the Kingdee form id, e.g. `SAL_SaleOrder`. Workflow tools accept `ids` or `numbers`; `kingdee_view` accepts `id` or `number`.
 
-## kingdee_query
+## Tool reference
 
-Query bills/base data (`DynamicFormService.ExecuteBillQuery`); returns matching rows.
+| Tool | Purpose | Parameters |
+|---|---|---|
+| `kingdee_query` | Query bills and base data (`ExecuteBillQuery`) | `formId`, `fieldKeys[]`, `filter?`, `orderString?`, `topCount?`, `limit?`, `startRow?`, `organization?` |
+| `kingdee_query_business_data` | Structured query (`QueryBusinessData`) | Same as `kingdee_query` |
+| `kingdee_save` | Save a bill or base record | `formId`, `data`, `interaction?`, `isAutoSubmitAndAudit?` |
+| `kingdee_batch_save` | Batch-save several records | `formId`, `records[]`, `interaction?`, `isAutoSubmitAndAudit?` |
+| `kingdee_submit` | Submit records | `formId`, `ids[]` / `numbers[]` |
+| `kingdee_unsubmit` | Un-submit records | `formId`, `ids[]` / `numbers[]` |
+| `kingdee_audit` | Audit records | `formId`, `ids[]` / `numbers[]` |
+| `kingdee_unaudit` | Un-audit records | `formId`, `ids[]` / `numbers[]` |
+| `kingdee_view` | View one record | `formId`, `id` / `number` |
+| `kingdee_delete` | Delete records | `formId`, `ids[]` / `numbers[]` |
+| `kingdee_delete_draft` | Delete draft records (`FDocumentStatus` `Z`) | `formId`, `ids[]` / `numbers[]` |
+| `kingdee_invoke` | Invoke a BOS custom service | `serviceName`, `payload?`, `formId?` |
+| `kingdee_logout` | Log out and clear the stored cookie | — |
+| `kingdee_list_datacenters` | List data centers at the base URL | — |
 
-| Parameter | Required | Type | Description |
-|---|---|---|---|
-| `formId` | yes | `string` | Form id, e.g. `SAL_SaleOrder`. |
-| `fieldKeys` | yes | `string[]` | Field keys to return, e.g. `FBillNo`, `FDocumentStatus`. |
-| `filter` | no | `string` | Filter expression, e.g. `FBillNo='SO-20260701'`. |
-| `orderString` | no | `string` | Order expression, e.g. `FCreateDate DESC, FBillNo ASC`. Needed for stable pagination. |
-| `topCount` | no | `number` | Maximum number of rows to return (TopRowCount). |
-| `limit` | no | `number` | Page size for pagination. |
-| `startRow` | no | `number` | Starting row offset for pagination. |
-| `organization` | no | `string` | Optional organization id / FNumber. |
+Notes:
+
+- `interaction: true` skips platform (form plugin) validation. `isAutoSubmitAndAudit: true` submits and audits the record on save.
+- `serviceName` uses `{namespace}.{class}.{method},{assembly}`; `.common.kdsvc` is appended automatically.
+- `kingdee_unsubmit` may vary by version and cannot be overridden through `serviceEndpoints`.
+
+## Example
 
 ```json
 {
@@ -41,154 +50,6 @@ Query bills/base data (`DynamicFormService.ExecuteBillQuery`); returns matching 
 }
 ```
 
-## kingdee_query_business_data
-
-Structured `QueryBusinessData` query; returns object-shaped rows. Parameters match `kingdee_query`.
-
-| Parameter | Required | Type | Description |
-|---|---|---|---|
-| `formId` | yes | `string` | Form id, e.g. `SAL_SaleOrder`. |
-| `fieldKeys` | yes | `string[]` | Field keys to return. |
-| `filter` | no | `string` | Filter expression. |
-| `orderString` | no | `string` | Order expression; needed for stable pagination. |
-| `topCount` | no | `number` | Maximum number of rows to return (TopRowCount). |
-| `limit` | no | `number` | Page size for pagination. |
-| `startRow` | no | `number` | Starting row offset for pagination. |
-| `organization` | no | `string` | Optional organization id / FNumber. |
-
-## kingdee_save
-
-Create or update a bill/base record; returns the id and number.
-
-| Parameter | Required | Type | Description |
-|---|---|---|---|
-| `formId` | yes | `string` | Form id. |
-| `data` | yes | `object` | Bill payload keyed by Kingdee field keys. |
-| `interaction` | no | `boolean` | Set true to skip platform (form plugin) validation. |
-| `isAutoSubmitAndAudit` | no | `boolean` | Set true to submit and audit the record on save. |
-
-```json
-{
-  "formId": "SAL_SaleOrder",
-  "data": { "FBillNo": "SO-20260701" },
-  "isAutoSubmitAndAudit": true
-}
-```
-
-## kingdee_batch_save
-
-Batch-save several records in one call.
-
-| Parameter | Required | Type | Description |
-|---|---|---|---|
-| `formId` | yes | `string` | Form id. |
-| `records` | yes | `object[]` | List of bill payloads keyed by Kingdee field keys. |
-| `interaction` | no | `boolean` | Set true to skip platform (form plugin) validation. |
-| `isAutoSubmitAndAudit` | no | `boolean` | Set true to submit and audit the records on save. |
-
-## kingdee_submit
-
-Submit one or more records.
-
-| Parameter | Required | Type | Description |
-|---|---|---|---|
-| `formId` | yes | `string` | Form id. |
-| `ids` | one of | `string[]` | Record ids to submit. |
-| `numbers` | one of | `string[]` | Bill numbers to submit, e.g. `SO-20260701`. |
-
-## kingdee_unsubmit
-
-Un-submit records, reversing a submit. `UnSubmit` may be version-specific and cannot be overridden via `serviceEndpoints`; confirm it in the tenant's WebAPI definition.
-
-| Parameter | Required | Type | Description |
-|---|---|---|---|
-| `formId` | yes | `string` | Form id. |
-| `ids` | one of | `string[]` | Record ids to un-submit. |
-| `numbers` | one of | `string[]` | Bill numbers to un-submit. |
-
-## kingdee_audit
-
-Audit (approve) one or more records.
-
-| Parameter | Required | Type | Description |
-|---|---|---|---|
-| `formId` | yes | `string` | Form id. |
-| `ids` | one of | `string[]` | Record ids to audit. |
-| `numbers` | one of | `string[]` | Bill numbers to audit. |
-
-## kingdee_unaudit
-
-Un-audit one or more records.
-
-| Parameter | Required | Type | Description |
-|---|---|---|---|
-| `formId` | yes | `string` | Form id. |
-| `ids` | one of | `string[]` | Record ids to un-audit. |
-| `numbers` | one of | `string[]` | Bill numbers to un-audit. |
-
-## kingdee_view
-
-View a single record by id or bill number.
-
-| Parameter | Required | Type | Description |
-|---|---|---|---|
-| `formId` | yes | `string` | Form id. |
-| `id` | one of | `string` | Record id to view. |
-| `number` | one of | `string` | Bill number to view, e.g. `SO-20260701`. |
-
-```json
-{
-  "formId": "SAL_SaleOrder",
-  "number": "SO-20260701"
-}
-```
-
-## kingdee_delete
-
-Delete one or more records.
-
-| Parameter | Required | Type | Description |
-|---|---|---|---|
-| `formId` | yes | `string` | Form id. |
-| `ids` | one of | `string[]` | Record ids to delete. |
-| `numbers` | one of | `string[]` | Bill numbers to delete. |
-
-## kingdee_delete_draft
-
-Delete draft records in the temporary state (`FDocumentStatus` `Z`, not yet submitted).
-
-| Parameter | Required | Type | Description |
-|---|---|---|---|
-| `formId` | yes | `string` | Form id. |
-| `ids` | one of | `string[]` | Draft record ids to delete. |
-| `numbers` | one of | `string[]` | Draft bill numbers to delete. |
-
-## kingdee_invoke
-
-Invoke a BOS custom service registered through the WebAPI; its path replaces the dynamic-form segment of the stub URL.
-
-| Parameter | Required | Type | Description |
-|---|---|---|---|
-| `serviceName` | yes | `string` | Custom stub path as `{namespace}.{class}.{method},{assembly}`, e.g. `GetCust.GetCust.ExecuteService,GetCust`. `.common.kdsvc` is appended automatically. |
-| `payload` | no | `object` | Service payload, passed to the stub as its business parameter object. |
-| `formId` | no | `string` | Optional form id the service acts on. |
-
-```json
-{
-  "serviceName": "GetCust.GetCust.ExecuteService,GetCust",
-  "formId": "SAL_SaleOrder",
-  "payload": {}
-}
-```
-
-## kingdee_logout
-
-Log out of the current Kingdee Cloud session and clear the stored cookie. No parameters.
-
-## kingdee_list_datacenters
-
-List data centers/tenants reachable at the configured WebAPI base URL. No parameters.
-
 ## Typical flow
 
 Already-audited bills (`C`):
@@ -197,10 +58,10 @@ Already-audited bills (`C`):
 kingdee_unaudit → kingdee_save → kingdee_submit → kingdee_audit
 ```
 
-Bills still submitted / auditing (`B`):
+Bills still submitted or in audit (`B`):
 
 ```text
 kingdee_unsubmit → kingdee_save → kingdee_submit
 ```
 
-To try this without a tenant, set `mock: true`; see [INSTALL.md](./INSTALL.md) for setup and [CONFIG.md](./CONFIG.md) for all keys.
+To try this without a tenant, set `mock: true`; see [CONFIG.md](./CONFIG.md).

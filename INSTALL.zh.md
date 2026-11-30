@@ -2,14 +2,14 @@
 
 [英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/INSTALL.md) | 中文
 
-在 DeepSeek Harness（DSH）profile 中安装 **dsh-kingdee** 0.22.0（DSH 基线 0.2.3-alpha.2）。
+在 DeepSeek Harness（DSH）profile 中安装 **dsh-kingdee** 0.23.0（DSH 基线 0.2.3-alpha.3）。
 
 ## 前置条件
 
-- 已安装带 Web GUI 的 DeepSeek Harness，并具备 `tools`、`credentials`、`settings` peer 包。
+- 已安装带 Web GUI 的 DeepSeek Harness，并具备 `tools` 与 `credentials` 服务。
 - Node.js `^24.22.3 || >=26.13.1`（DSH 0.2.3：24.x 需 24.22.3+，或 26.13.1+）。
-- 可访问、已启用经典 WebAPI 的金蝶云·星空 V9.1 企业版实例（兼容 V9.0/V8.x）及有效账套账号。仅提供 OpenAPI 网关（`https://api.kingdee.com/galaxyapi/`）的账套不受支持。
-- `baseUrl` 必须使用 `http:` 或 `https:`。插件检查 URL 中的字面量主机，拦截 localhost、环回、RFC1918 私网、链路本地、CGNAT、IPv6 唯一本地地址及组播/保留地址；不解析 DNS。请使用可信公网域名（如 `https://erp.example.com/K3Cloud`）并保留出口管控。
+- 可访问、已启用经典 WebAPI 的金蝶云·星空 V9.1 企业版实例（兼容 V9.0/V8.x）及有效账套账号。仅提供 OpenAPI 网关的账套不受支持。
+- `baseUrl` 必须使用 `http:` 或 `https:`，并通过主机过滤；规则见 [CONFIG.zh.md](./CONFIG.zh.md#网络与主机过滤)。
 
 ## 1. 添加 bundle
 
@@ -17,83 +17,51 @@
 dsh plugin --profile web add dsh-kingdee
 ```
 
-`--profile <name>` 必须放在 `add`、`remove`、`update` 之前；放到子命令之后会被转发给 pnpm 并失败。静态配置见 [CONFIG.zh.md](./CONFIG.zh.md)。
+`--profile <name>` 必须放在子命令之前。
 
 ## 2. 配置连接
 
-在 DSH 的 **插件 → kingdee** 页面配置，或在 `cordis.yml` / `cordis.patch.yml` 中写 `config:` 块。主要字段如下：
+在 **插件 → 金蝶云·星空** 页面配置，或在 `cordis.yml` / `cordis.patch.yml` 中写 `config:` 块。设置 `baseUrl`、`acctId` 和 `authMode`；`app` 模式另需 `appId`、`appSecretRef` 和 `userNameRef`（集成用户）。全部字段和默认值见 [CONFIG.zh.md](./CONFIG.zh.md)。
 
-| 键 | 说明 |
-|---|---|
-| `baseUrl` | WebAPI 基址，例如 `https://erp.example.com/K3Cloud` |
-| `acctId` | 账套 id |
-| `authMode` | `user`（用户名/密码）或 `app`（第三方应用） |
-| `appId` | 应用 id，`app` 模式使用 |
-| `appSecretRef` | 保存应用密钥的凭据引用 |
-| `userNameRef` | 凭据引用：`user` 模式为账套用户名，`app` 模式为集成用户（两种模式均必填） |
-| `passwordRef` | 保存账套密码的凭据引用（仅 `user` 模式） |
-| `lcid` | 发送给登录服务的区域 id；默认 `2052`（zh-CN） |
-| `mock` | 使用本地 mock 传输；默认 `false` |
-| `serviceEndpoints` | 可选的 WebAPI 服务名覆盖，详见 [CONFIG.zh.md](./CONFIG.zh.md) |
-
-产品版本 V8.1+、且在 2022-11-29 之后开通的公有云账套必须使用 `authMode: "app"`，因为金蝶拒绝账号密码登录；该模式需要 `appId` + `appSecretRef` + `userNameRef`（集成用户）。
+2022-11-29 之后开通、产品版本为 V8.1+ 的公有云账套必须使用 `authMode: "app"`，因为金蝶拒绝账号密码登录。
 
 ## 3. 提供密钥
 
-密钥以引用（环境变量名）传递，不是明文；凭据每次操作时解析，轮换后下次调用即生效。
-
-**Linux / macOS**（`sh`）：
+设置以下环境变量，或把值存到 `$DSH_HOME/.credentials.yaml` 的 `refs:` 下：
 
 ```sh
-# user 模式
-export DSH_KINGDEE_USER=your_username
-export DSH_KINGDEE_PASSWORD=your_password
-
-# app 模式（DSH_KINGDEE_USER 为集成用户，必填）
-export DSH_KINGDEE_USER=your_integration_user
+# Linux / macOS
+export DSH_KINGDEE_USER=your_username        # app 模式为集成用户
+export DSH_KINGDEE_PASSWORD=your_password    # 仅 user 模式
 export DSH_KINGDEE_APP_SECRET=your_app_secret
 ```
 
-**Windows — PowerShell**（当前会话；之后重启 DSH）：
-
 ```powershell
-# user 模式
+# Windows PowerShell（当前会话）
 $env:DSH_KINGDEE_USER = "your_username"
 $env:DSH_KINGDEE_PASSWORD = "your_password"
-
-# app 模式（DSH_KINGDEE_USER 为集成用户，必填）
-$env:DSH_KINGDEE_USER = "your_integration_user"
 $env:DSH_KINGDEE_APP_SECRET = "your_app_secret"
 ```
 
-命令提示符：`set NAME=value` 设置当前会话，`setx NAME value` 永久保存。DSH 凭据库适用于所有系统：在 `$DSH_HOME/.credentials.yaml` 的 `refs:` 下写入对应值；配置中只保存引用名。
-
-默认引用：`DSH_KINGDEE_USER`、`DSH_KINGDEE_PASSWORD`、`DSH_KINGDEE_APP_SECRET`，可用 `userNameRef`、`passwordRef`、`appSecretRef` 更改。`DSH_KINGDEE_USER` 为账套用户名（`user`）或集成用户（`app`）；`DSH_KINGDEE_PASSWORD` 仅 `user` 模式使用。
-
-登录服务返回 `{"LoginResultType": 1}`，不是业务信封。其他值会转成 `kd/auth-failed`。
+默认引用为 `DSH_KINGDEE_USER`、`DSH_KINGDEE_PASSWORD` 和 `DSH_KINGDEE_APP_SECRET`，可用 `userNameRef`、`passwordRef` 和 `appSecretRef` 更改。
 
 ## 4. 验证
 
-让 agent 对已知单据类型发起查询：
+让智能体查询已知单据：
 
 ```
 查询金蝶云·星空销售订单（SAL_SaleOrder），单据编号以 SO-202607 开头。
 ```
 
-若已安装 `kingdee-bos` 技能，agent 可加载它并调用 `kingdee_query`；成功返回规范化行，失败返回类型化 `kd/*` 错误。插件随附 `skills/kingdee-bos/SKILL.md`，但不会自动注册：把 `skills/kingdee-bos` 目录复制到 `$DSH_HOME/skills/kingdee-bos` 才会进入会话技能目录。bundle 补丁在 `dsh --profile <name> --dump-config` 中显示为 `# == dsh-kingdee` 覆盖层。
+成功返回规范化行，失败返回类型化 `kd/*` 错误。随附的 `kingdee-bos` 技能不会自动注册；把 `skills/kingdee-bos` 复制到 `$DSH_HOME/skills/kingdee-bos` 才会进入技能目录。
 
 ## 可选：离线 mock
 
-设置 `mock: true` 后，插件使用内置 mock 传输，无真实账套时返回固化金蝶信封（如 `SO-MOCK-1` 单据）。设置卡片不暴露该字段，请在配置中设置：
-
-```yaml
-config:
-  mock: true
-```
+设置 `mock: true` 后，插件使用固化金蝶信封，无需真实账套。设置页面不暴露该字段。
 
 ## 常见问题排查
 
-- **`kd/auth-failed`** —— 检查 `acctId`、`appId`、`appSecretRef` 与集成用户（`userNameRef`），确认 WebAPI 已启用。产品版本 V8.1+、且在 2022-11-29 之后开通的公有云账套需把 `authMode` 切换为 `"app"`。仅开放 OpenAPI 网关的账套无法使用。
-- **`kd/network` / `kd/invalid-config`** —— 确认 `baseUrl` 可达、为合法 `http:` / `https:` 地址，且不是 localhost、环回或私网地址。
-- **`kd/business-error`** —— 账套拒绝了调用；查看 `message` 中的缺失字段或阻止该操作的单据状态。
-- **查询无结果且不报错** —— 可能缺少查询权限。请对每个 `FormId` 跑探针查询，并把宿主出口 IP 加入限流白名单。
+- **`kd/auth-failed`** —— 检查 `acctId`、`appId`、`appSecretRef` 和集成用户，确认 WebAPI 已启用。2022-11-29 之后开通、产品版本为 V8.1+ 的公有云账套需改用 `authMode: "app"`。仅开放 OpenAPI 网关的账套无法使用。
+- **`kd/network` / `kd/invalid-config`** —— 确认 `baseUrl` 可达、合法，且不是 localhost、环回或私网地址。
+- **`kd/business-error`** —— 账套拒绝了调用；查看 `message` 中的缺失字段或阻止操作的单据状态。
+- **查询无结果且不报错** —— 可能缺少查询权限；请对每个 `FormId` 跑探针查询，并把宿主出口 IP 加入限流白名单。
