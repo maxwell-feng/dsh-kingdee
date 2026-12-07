@@ -38,4 +38,4 @@ assignees: ""
 > Note: the login payload key is `acctID`. Name any form or base-data entity that behaves differently here.
 
 ## Reference
-> Related `docs/RELEASE.md` or README known-limitations entries.
+> Related `docs/RELEASE.md` or the tenant notes in `README.md#kingdee-v91-notes`.

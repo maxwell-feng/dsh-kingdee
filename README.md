@@ -2,12 +2,12 @@
 
 English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/README.zh.md)
 
-Kingdee Cloud Starry Sky plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH). It exposes typed `kingdee_*` tools over the classic Kingdee WebAPI: query, save, submit, audit, un-audit, view, delete and BOS custom services. The companion `kingdee-bos` skill covers fields, enums and status conventions.
+Kingdee Cloud Starry Sky plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH). It adds typed `kingdee_*` tools over the Kingdee classic WebAPI: query, save, submit, audit, un-audit, view, delete, BOS custom services and related operations. The companion `kingdee-bos` skill covers fields, enums and document status conventions.
 
 ## Requirements
 
-- Plugin 0.23.0; DSH baseline 0.2.3-alpha.3 (released 2026-11-28).
-- Kingdee Cloud Starry Sky V9.1 Enterprise Edition (patch PT-163015 → 9.1.0.20250807), compatible with V9.0/V8.x. Classic WebAPI only; the OpenAPI gateway is not supported.
+- Plugin 0.24.0; DSH baseline 0.2.3-alpha.4 (released 2026-12-05).
+- Kingdee Cloud Starry Sky V9.1 Enterprise Edition (patch PT-163015 → 9.1.0.20250807), compatible with V9.0 and V8.x. Classic WebAPI only; the OpenAPI gateway is not supported.
 - Node.js `^24.22.3 || >=26.13.1`.
 - `engines.dsh`: `>=0.1.7-alpha.2 <0.3.0`.
 
@@ -48,7 +48,7 @@ Set `DSH_KINGDEE_USER` and `DSH_KINGDEE_PASSWORD` in the environment, or store t
 | `kingdee_unsubmit` | Un-submit records |
 | `kingdee_audit` | Audit records |
 | `kingdee_unaudit` | Un-audit records |
-| `kingdee_view` | View one record by id or number |
+| `kingdee_view` | View one record by id or bill number |
 | `kingdee_delete` | Delete records |
 | `kingdee_delete_draft` | Delete draft records |
 | `kingdee_invoke` | Invoke a BOS custom service |

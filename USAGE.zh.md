@@ -2,7 +2,7 @@
 
 [英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/USAGE.md) | 中文
 
-`dsh-kingdee` 0.23.0（DSH 基线 0.2.3-alpha.3）的全部 `kingdee_*` 工具参考。
+`dsh-kingdee` 0.24.0（DSH 基线 0.2.3-alpha.4）的全部 `kingdee_*` 工具参考。
 
 ## 调用约定
 
@@ -20,16 +20,16 @@
 | `kingdee_query_business_data` | 结构化查询（`QueryBusinessData`） | 与 `kingdee_query` 相同 |
 | `kingdee_save` | 保存单据或基础资料 | `formId`、`data`、`interaction?`、`isAutoSubmitAndAudit?` |
 | `kingdee_batch_save` | 批量保存多条记录 | `formId`、`records[]`、`interaction?`、`isAutoSubmitAndAudit?` |
-| `kingdee_submit` | 提交记录 | `formId`、`ids[]` / `numbers[]` |
-| `kingdee_unsubmit` | 反提交记录 | `formId`、`ids[]` / `numbers[]` |
-| `kingdee_audit` | 审核记录 | `formId`、`ids[]` / `numbers[]` |
-| `kingdee_unaudit` | 反审核记录 | `formId`、`ids[]` / `numbers[]` |
-| `kingdee_view` | 查看单条记录 | `formId`、`id` / `number` |
-| `kingdee_delete` | 删除记录 | `formId`、`ids[]` / `numbers[]` |
-| `kingdee_delete_draft` | 删除草稿（`FDocumentStatus` 为 `Z`） | `formId`、`ids[]` / `numbers[]` |
+| `kingdee_submit` | 提交记录 | `formId`、`ids[]` 或 `numbers[]` |
+| `kingdee_unsubmit` | 反提交记录 | `formId`、`ids[]` 或 `numbers[]` |
+| `kingdee_audit` | 审核记录 | `formId`、`ids[]` 或 `numbers[]` |
+| `kingdee_unaudit` | 反审核记录 | `formId`、`ids[]` 或 `numbers[]` |
+| `kingdee_view` | 查看单条记录 | `formId`、`id` 或 `number` |
+| `kingdee_delete` | 删除记录 | `formId`、`ids[]` 或 `numbers[]` |
+| `kingdee_delete_draft` | 删除草稿（`FDocumentStatus` 为 `Z`） | `formId`、`ids[]` 或 `numbers[]` |
 | `kingdee_invoke` | 调用 BOS 自定义服务 | `serviceName`、`payload?`、`formId?` |
-| `kingdee_logout` | 退出登录并清除保存的 Cookie | — |
-| `kingdee_list_datacenters` | 列出基址下的数据中心 | — |
+| `kingdee_logout` | 退出登录并清除保存的 Cookie | 无 |
+| `kingdee_list_datacenters` | 列出基址下的数据中心 | 无 |
 
 说明：
 
@@ -52,13 +52,13 @@
 
 ## 典型流程
 
-已审核（`C`）的单据：
+修改已审核（`C`）的单据：
 
 ```text
 kingdee_unaudit → kingdee_save → kingdee_submit → kingdee_audit
 ```
 
-仍在已提交或审核中（`B`）的单据：
+修改已提交或审核中（`B`）的单据：
 
 ```text
 kingdee_unsubmit → kingdee_save → kingdee_submit

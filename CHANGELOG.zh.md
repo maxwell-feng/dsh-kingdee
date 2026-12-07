@@ -4,6 +4,31 @@
 
 **dsh-kingdee** 的所有关键版本演进记录均归档于此。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，并严格遵循 [语义化版本规范](https://semver.org/lang/zh-CN/)。
 
+## [0.24.0] - 2026-12-07
+
+**对齐 DeepSeek Harness 0.2.3-alpha.4**：依赖与文档更新，插件 API、配置字段和账套行为不变。
+
+### 变更
+
+- 全部 `@deepseek-ai/dsh-*` 开发依赖由 `0.2.3-alpha.3` 升至 `0.2.3-alpha.4`。
+- `@deepseek-ai/cordis` 升至 `4.2.0-alpha.3`，`@deepseek-ai/schemastery` 升至 `3.20.0-alpha.3`。
+- `engines.dsh` 保持 `>=0.1.7-alpha.2 <0.3.0`；`engines.node` 保持 `^24.22.3 || >=26.13.1`。
+- 重新生成锁文件，并按新包集合刷新工作区供应链豁免。
+
+### 文档
+
+- 当前版本与 DSH 基线引用更新为 `0.24.0` / `0.2.3-alpha.4`。
+- 中英文指南改为平实、简洁的写法。
+- 更新 README 与 USAGE 的工具说明；修正 `kingdee-bos` 技能中的单据状态说明。
+
+### 验证
+
+- `pnpm typecheck` 无错误。
+- `pnpm build` 构建干净，含浏览器 bundle。
+- `pnpm test`：15 项测试通过。
+- `node scripts/check-docs-language.ts` 通过。
+- 未做真实 profile 启动或金蝶账套联调验证。
+
 ## [0.23.0] - 2026-12-01
 
 **对齐 DeepSeek Harness 0.2.3-alpha.3** —— 依赖与文档更新，插件 API、配置字段和账套行为不变。
@@ -134,7 +159,7 @@
 - `node scripts/check-docs-language.ts` 通过，全部文档对无语言或切换器违规。
 - `0.2.2-rc.2` 线（`cordis` 4.1.0 / `schemastery` 3.19.0）：`tsc -p tsconfig.json --noEmit` 干净、`npm run build` 干净、`npm test` 15/15 通过。
 - `0.2.2-rc.1` 线（`cordis` 4.1.0 / `schemastery` 3.19.0）：同上三项检查干净，15/15 通过。
-- 未验证：真实 0.2.2-rc.2 或 0.2.2-rc.1 profile 的启动、宿主自身的插件兼容性检查（需要真实 profile），以及 —— 一如既往 —— 未做真实金蝶账套联调。
+- 未验证：真实 0.2.2-rc.2 或 0.2.2-rc.1 profile 的启动、宿主自身的插件兼容性检查（需要真实 profile），并一如既往未做真实金蝶账套联调。
 
 ## [0.18.0] - 2026-11-05
 
@@ -222,7 +247,7 @@
 ### 已对照 0.2.2-alpha.2 核对（均确认为无影响）
 
 - **Cordis Timer 同步上游实现，返回值发生变化。** 无影响：`src/kd-core/transport.ts` 使用全局 `setTimeout` / `clearTimeout` 设定请求超时，从不经过 `ctx.timer.*`，因此变化后的 `timeout()` / `interval()` / `throttle()` / `debounce()` 返回值不会触及本插件。
-- **`dsh-tools` 把契约拆分为 `Contracts` / `ToolExecutor` / pipeline 等模块。** 无影响：本插件在 `src/tools.ts` 中使用的 `defineTool({ … })` 加 `ctx.tools.register(definition)` 调用仍能通过类型检查。`DefineToolOptions` 与 `ToolDefinition`（含其必需的 `output.schema` / `render` 投影）在两个版本之间声明完全一致，`ToolsService.register` 只是新增了一个用于按步骤条件启用的可选参数 —— 原有的单参数调用依然有效。
+- **`dsh-tools` 把契约拆分为 `Contracts` / `ToolExecutor` / pipeline 等模块。** 无影响：本插件在 `src/tools.ts` 中使用的 `defineTool({ … })` 与 `ctx.tools.register(definition)` 调用仍能通过类型检查。`DefineToolOptions` 与 `ToolDefinition`（含其必需的 `output.schema` / `render` 投影）在两个版本之间声明完全一致，`ToolsService.register` 只是新增了一个用于按步骤条件启用的可选参数 —— 原有的单参数调用依然有效。
 - **`dsh.client` manifest（`platform` / `inject`）语义。** 无影响：`dsh.client.inject` 中的每个包（`dsh-client-locale`、`dsh-client-ui-settings`、`dsh-client-ui-plugin-manager`、`dsh-api-remotes`、`dsh-client-connection`）在 `0.2.2-alpha.2` 上仍照常发布，仍各自声明 `dsh.client.platform: "web"`，也仍各自导出 `./client` bundle。bundle 作为外部模块请求的 `react` 没有变化。
 - **设置卡片与 locale 契约。** 无影响：`ctx.configForms.get()`、`slots` 与 `remote` 在两个版本之间声明完全一致；locale 唯一的改动是放宽而非破坏 —— `LocaleRuntime.register()` 的带类型重载新增了额外语种字典（rc2 为 `Record<BuiltInLocaleId, LocaleDictOf<N>>`；alpha2 为该类型与 `Record<LocaleId, LocaleDictOf<N>>` 的交叉类型）。卡片所用的 `{ en, zh }` 双语字典调用仍满足放宽后的签名，并由 `npx tsc -p tsconfig.json --noEmit` 验证通过。
 
@@ -394,7 +419,7 @@
 
 - **宿主对齐**：开发依赖升级到 DeepSeek Harness 0.1.7-rc.2，并已针对该版本完成验证。
 - **peer 区间不变**：仍为 ^0.1.7-alpha.2，即引入易变配置的那条发布线，因此插件在 0.1.7-alpha.2 至 0.1.7-rc.2 的每一个预发行版上仍可安装。宿主引擎区间与 Node 引擎区间均未改动。
-- **接缝核对**：本插件使用的全部接口在 rc.1 与 rc.2 源码中完全一致——Host 读取的配置 schema、按条目渲染的设置表单、工具注册、凭据解析，以及浏览器半端读取的配置表单、语言与槽位注册表。
+- **接缝核对**：本插件使用的全部接口在 rc.1 与 rc.2 源码中完全一致——Host 读取的配置 schema、按条目渲染的设置表单、工具注册、凭据解析，以及浏览器端读取的配置表单、语言与槽位注册表。
 - **源码改动**：无。本插件所消费的包中唯一变动的文件，只是给它并不使用的某个类型加了两个可选字段。
 - **供应链闸门**：工作区文件现对 rc.2 的各包豁免 pnpm 的最小发布年龄闸门，否则 DSH 持续发布的预发行版会被拦下。
 
@@ -446,11 +471,11 @@
 ### 新增
 
 - **补充宿主兼容性闸门说明**：DeepSeek Harness 0.1.7-rc.1 会在加载前用运行时版本校验插件的 `@deepseek-ai/dsh*` peer 依赖，不兼容的行会被直接拒绝。本发行版声明的 peer 均实际满足，无需豁免；README 与升级文档均写明了该拒绝行为及 `dsh plugin allow-version` 豁免方式。
-- **补充客户端卡片契约说明**：`src/client/settings-card.ts` 已写明是 Plugins 页所拥有的同一个逐条目 `ConfigForm` 的浏览器半端。
+- **补充客户端卡片契约说明**：`src/client/settings-card.ts` 已写明是 Plugins 页所拥有的同一个逐条目 `ConfigForm` 的浏览器端。
 
 ### 修复
 
-- **补齐客户端半端的 `dsh.client.inject` 声明**：该卡片注册到 `plugins.row.config` / `plugins.bundle.config`（由 `@deepseek-ai/dsh-client-ui-plugin-manager` 提供），并读取 `ctx.remote` 与 `ctx.connection`，但此前只声明了 `@deepseek-ai/dsh-client-locale` 与 `@deepseek-ai/dsh-client-ui-settings`。现补齐 `@deepseek-ai/dsh-client-ui-plugin-manager`、`@deepseek-ai/dsh-api-remotes` 与 `@deepseek-ai/dsh-client-connection`，与使用同一批服务的官方客户端卡片保持一致。
+- **补齐客户端的 `dsh.client.inject` 声明**：该卡片注册到 `plugins.row.config` / `plugins.bundle.config`（由 `@deepseek-ai/dsh-client-ui-plugin-manager` 提供），并读取 `ctx.remote` 与 `ctx.connection`，但此前只声明了 `@deepseek-ai/dsh-client-locale` 与 `@deepseek-ai/dsh-client-ui-settings`。现补齐 `@deepseek-ai/dsh-client-ui-plugin-manager`、`@deepseek-ai/dsh-api-remotes` 与 `@deepseek-ai/dsh-client-connection`，与使用同一批服务的官方客户端卡片保持一致。
 
 ### 验证
 
@@ -529,7 +554,7 @@
 
 - **全面适配金蝶云·星空 V9.0 企业版**：
   - **官方标准会话 Cookie（`kdservice-sessionid`）**：支持解析和回传金蝶星空 V9.0 企业版官方标准响应头 `kdservice-sessionid`，并在业务请求中同时回传 `kdservice-sessionid` 与兼容字段 `kdsvc`，实现跨版本与星空微服务网关的稳定连接。
-  - **大表防全量扫表与稳定游标分页（`orderString`、`limit`、`startRow`）**：为 `ExecuteBillQuery` 及 `QueryBusinessData` 接口补全了 `OrderString`（排序子句）、`Limit`（分页大小）与 `StartRow`（起始行偏移量），对齐星空 V9.0 性能与查询规范，确保 AI 在处理万级以上单据大表时避免全表锁定和游标抖动。
+  - **大表防全量扫表与稳定游标分页（`orderString`、`limit`、`startRow`）**：为 `ExecuteBillQuery` 及 `QueryBusinessData` 接口补全了 `OrderString`（排序子句）、`Limit`（分页大小）与 `StartRow`（起始行偏移量），对齐星空 V9.0 性能与查询规范，减少大结果集扫描。
   - **业务单据编号驱动操作（`numbers`）**：针对 AI 智能体直接基于业务单号交互的特点，为单据审批（`kingdee_audit`）、反审（`kingdee_unaudit`）、删除（`kingdee_delete`）、反提交（`kingdee_unsubmit`）和暂存删除（`kingdee_delete_draft`）扩展了 `numbers` 数组参数，支持直接使用业务单号（例如 `SO-20260901`）执行批量操作，省去底层内部物理自增 `FID` 的中间查询。
   - **按单据编号直接查单（`kingdee_view`）**：增强了单据查看工具，除原有的 `id` 外，新增支持传入 `number` 参数直接定位并获取单张单据的完整 JSON 结构。
   - **保存时自动提审（`isAutoSubmitAndAudit`）**：在单据保存（`kingdee_save`）和批量保存（`kingdee_batch_save`）中新增 `isAutoSubmitAndAudit` 参数，充分利用星空 V9.0 企业版的“一步保存提审”原生能力。
@@ -537,10 +562,10 @@
 ### 安全
 
 - **SSRF 深度防御与严格主机校验**：
-  - 纯 TypeScript 零依赖实现，全面落实网络边界安全审计；
+  - 纯 TypeScript 零依赖实现，在配置校验和请求发送前分别检查主机；
   - **协议白名单**：仅允许 `http:` 与 `https:` 请求，坚决拦截 `file:`、`ftp:`、`gopher:` 等非安全协议；
-  - **网络边界拦截**：全面拦截并拒绝指向 `localhost`、环回地址（`127.0.0.0/8`、`::1`）、RFC1918 私网网段（`10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`、`169.254.0.0/16` 链路本地）、运营商 NAT（`100.64.0.0/10`）、IPv6 链路本地（`fe80::/10`）以及唯一本地地址（`fc00::/7`）的请求；
-  - 在配置验证层（`validateConfig`）与网络请求实际发出层（`HttpTransport.request`）双重设防，杜绝内网横向扫描与伪造请求风险。
+  - **网络边界拦截**：全面拦截并拒绝指向 `localhost`、环回地址（`127.0.0.0/8`、`::1`）、RFC1918 私网（`10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`）、链路本地（`169.254.0.0/16`、`fe80::/10`）、运营商 NAT（`100.64.0.0/10`）以及 IPv6 唯一本地地址（`fc00::/7`）的请求；
+  - 在配置校验（`validateConfig`）和请求发送（`HttpTransport.request`）两处分别检查，降低内网扫描与伪造请求的风险。
 
 ## [0.5.0] - 2026-09-11
 
@@ -584,8 +609,8 @@
 ### 修复
 
 - 以真实已发布的 peer 包替换原来的 ambient `any` peer 声明（`src/types/peers.d.ts`），版本为 `0.1.2-rc.1`（`@deepseek-ai/dsh-tools`、`dsh-settings`、`dsh-credentials`、`cordis`、`schemastery`）。`npm run typecheck` 现为 0 错误（此前 43 个隐式 `any`）；`apply` 不再以 `Context = any` 编译。凭据引用现完全按凭据缝文档的约定，经带品牌的 `credentialRef()` 辅助函数流转。
-- **设置卡片的浏览器半端现已真正构建并对外提供。** 新增 `dsh.client` 清单（`platform: web`，注入语言包与客户端设置包）、`./client` 导出，以及一份自包含的 `tsdown.config.ts`，用以复现客户端模块系统的懒加载 CJS 工厂产物（`window.__ModuleLoader__.load(...)`、`lib/client.js`）。卡片绑定 `ctx.settingsScope`（命名空间 `kingdee`），注册到 `settings.plugin.item` 槽位，注册自己的 `settings.kingdee` 语言字典，并自行渲染卡片外观（不做跨插件取值导入 —— bundle 纯净性闸门）。
-- **修正 `installSection` 钩子用法**：按设置缝契约，`setSource` 接收一个返回权威配置的 thunk（`() => Config`）；插件现经由该 thunk 重新读取，因此设置修改（或提供方脱离）都能对下一次工具调用生效。测试 7/7 通过；构建产出 `lib/`（Node 半端经 tsc，浏览器半端经 tsdown）。
+- **设置卡片的浏览器端现已真正构建并对外提供。** 新增 `dsh.client` 清单（`platform: web`，注入语言包与客户端设置包）、`./client` 导出，以及一份自包含的 `tsdown.config.ts`，用以复现客户端模块系统的懒加载 CJS 工厂产物（`window.__ModuleLoader__.load(...)`、`lib/client.js`）。卡片绑定 `ctx.settingsScope`（命名空间 `kingdee`），注册到 `settings.plugin.item` 槽位，注册自己的 `settings.kingdee` 语言字典，并自行渲染卡片外观（不做跨插件取值导入 —— bundle 纯净性闸门）。
+- **修正 `installSection` 钩子用法**：按设置缝契约，`setSource` 接收一个返回权威配置的 thunk（`() => Config`）；插件现经由该 thunk 重新读取，因此设置修改（或提供方脱离）都能对下一次工具调用生效。测试 7/7 通过；构建产出 `lib/`（Node 端经 tsc，浏览器端经 tsdown）。
 
 ## [0.2.3] - 2026-09-02
 
@@ -639,7 +664,7 @@
 - **DSH 插件** —— 经 `defineTool` 注册的类型化工具：
   - `kingdee_query`、`kingdee_save`、`kingdee_submit`、`kingdee_audit`、`kingdee_unaudit`、`kingdee_view`、`kingdee_delete`、`kingdee_invoke`。
   - 凭据安全配置：密钥每次操作经 DSH 凭据缝（`ctx.credentials.resolve`）解析。
-  - `kingdee` 设置命名空间（Host 半端）与浏览器设置卡片脚手架（Client 半端，`dsh.client`）。
+  - `kingdee` 设置命名空间（Host 端）与浏览器设置卡片脚手架（Client 端，`dsh.client`）。
 - **配套技能** —— `kingdee-bos`：字段/枚举/状态约定、单据状态机、工具用法，以及数据层与平台插件层的边界。
 - **文档** —— 中英双语（英文 + 简体中文）`README` 与逐版本发行说明。
 - **测试** —— 内核单元测试（信封解析、配置校验、认证头、完整 mock 流程与错误映射），使用 Node 内置测试运行器。
@@ -653,6 +678,7 @@
 - 平台插件层（服务端 C# 表单/列表插件、UI 布局）**无法**经 WebAPI 触达，已在 `kingdee-bos` 技能中明确记录该边界。
 - DSH host/插件半区需在 DSH profile 内编译（其 `@deepseek-ai/*` peer 在其中解析）；仅 `kd-core` 可独立构建与测试。
 
+[0.24.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.24.0
 [0.23.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.23.0
 [0.22.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.22.0
 [0.21.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.21.0
