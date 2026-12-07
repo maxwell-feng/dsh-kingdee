@@ -1,24 +1,24 @@
 ---
 name: kingdee-bos
 description: >-
-  金蝶云·星空（Kingdee Cloud Starry Sky）业务对象二次开发指导：字段与枚举、单据状态机，
+  金蝶云·星空（Kingdee Cloud Starry Sky）业务对象二次开发指导：字段与枚举、单据状态约定，
   以及 WebAPI 数据层与平台插件层的边界。
 whenToUse: >-
   当任务涉及用 dsh-kingdee 查询、创建、保存、提交或审核金蝶云·星空单据、基础资料，
-  或需要理解字段、枚举与状态机时加载。
+  或需要理解字段、枚举与状态约定时加载。
 ---
 
 # Kingdee BOS 二次开发（kingdee-bos）
 
-本技能是 **dsh-kingdee** 0.23.0 的领域知识，用于通过 `kingdee_*` 工具做数据层二次开发。工具参数见 USAGE 文档，安装和配置见 INSTALL、CONFIG 文档。
+本技能是 **dsh-kingdee** 0.24.0 的领域知识，用于通过 `kingdee_*` 工具做数据层二次开发。工具参数见 USAGE 文档，安装和配置见 INSTALL、CONFIG 文档。
 
 ## 常用 FormId
 
-以下仅为示例，具体以账套为准：销售订单 `SAL_SaleOrder`、采购订单 `PUR_PurchaseOrder`、销售出库单 `SAL_OutStock`、销售发票 `SAL_SaleInvoice`；物料 `BD_MATERIAL`、客户 `BD_Customer`、供应商 `BD_Supplier`。可用 `kingdee_query` 在开发环境确认准确 FormId。
+以下只是示例，具体以账套为准：销售订单 `SAL_SaleOrder`、采购订单 `PUR_PurchaseOrder`、销售出库单 `SAL_OutStock`、销售发票 `SAL_SaleInvoice`；物料 `BD_MATERIAL`、客户 `BD_Customer`、供应商 `BD_Supplier`。可用 `kingdee_query` 在开发环境确认准确 FormId。
 
 ## 关键字段与枚举
 
-- **FDocumentStatus**（单据状态）：`Z` 暂存，`A` 创建（已保存），`B` 审核中（已提交），`C` 已审核，`D` 重新审核。部分单据另有 `E` 作废，或用单独的作废状态字段。
+- **FDocumentStatus**（单据状态）：`Z` 暂存，`A` 创建（已保存），`B` 审核中（已提交），`C` 已审核，`D` 重新审核。部分单据另有 `E` 作废，或使用单独的作废状态字段。
 - **单据编号**：`FBillNo`；**内码**：`FID`。
 - **物料**：`FMaterialId`（内码引用）、`FMaterialId.FNumber`（编码）；**客户、供应商**：`FCustId`、`FSupplierId`。
 - **组织**：`FUseOrgId`（使用组织）。业务对象常按组织、单据类型隔离。
@@ -27,15 +27,15 @@ whenToUse: >-
 
 以上为通用约定。具体字段须用 `kingdee_query` 在目标账套核对，不要凭记忆硬编码。
 
-## 单据状态机
+## 单据状态与常用操作
 
-`暂存(Z)` → `保存/创建(A)` → `提交/审核中(B)` → `审核/已审核(C)` → `反审核/重新审核(D)`。反提交把已提交、仍在审核中（`B`）的单据退回可编辑状态（BOS 文档常记为 `B→D`，以账套为准）。草稿可以删除，作废只适用于已审核单据。
+状态值按 `Z`（暂存）、`A`（创建）、`B`（审核中）、`C`（已审核）、`D`（重新审核）排列。实际流转由账套的单据类型配置决定，操作前先查当前 `FDocumentStatus`。
 
-- **提交前**：先完成保存并取得合法编号；缺必填项时，提交或审核会失败并返回 `Message`。
-- **审核**：只有已提交的单据可以审核；审核后多数单据不能直接编辑或删除。
-- **反审核**：通常在 `C`（已审核）时执行；有下游单据引用时可能被拒。
-- **反提交**：把已提交、仍在审核中（`B`）的单据退回可编辑状态，对应 `kingdee_unsubmit`。
-- **删草稿**：删除 `Z`（暂存）草稿，对应 `kingdee_delete_draft`。不要和 `kingdee_delete` 混淆，后者是普通删除，通常需先反审核或反提交。
+- **提交**：把已保存的单据送入审核流程，对应 `kingdee_submit`。
+- **审核**：审核已提交的单据，对应 `kingdee_audit`。审核后多数单据不能直接编辑或删除。
+- **反审核**：把已审核单据退回可编辑状态，对应 `kingdee_unaudit`。有下游单据引用时可能被拒。
+- **反提交**：撤回已提交、仍在审核中的单据，对应 `kingdee_unsubmit`。
+- **删除草稿**：删除 `Z`（暂存）状态的记录，对应 `kingdee_delete_draft`。不要与 `kingdee_delete` 混淆；普通删除通常需要先反审核或反提交。
 - `kingdee_save` 的 `interaction: true` 会跳过平台表单插件校验，慎用。批量保存用 `kingdee_batch_save`；结构化查询优先用 `kingdee_query_business_data`。
 
 ## 查询与分页（V9.1）
@@ -49,9 +49,9 @@ whenToUse: >-
 
 ## 幂等与重试（V9.1）
 
-- 不要把超时后的保存请求直接重发：重发前先用 `kingdee_query` 按单据编号回查，`FBillNo` 加分录序号可作业务幂等键。
+- 不要把超时后的保存请求直接重发。重发前先用 `kingdee_query` 按单据编号回查；`FBillNo` 加上分录序号可作业务幂等键。
 - WebAPI 限流支持白名单。请加入调用方出口 IP，并对限流、超时使用指数退避加抖动重试，不要假定固定 QPS。
-- 服务端会记录 WebAPI 请求报文日志；条件允许时优先用 `app`（第三方应用）模式，减少明文口令进入报文。
+- 服务端会记录 WebAPI 请求报文日志。条件允许时优先用 `app`（第三方应用）模式，减少明文口令进入报文。
 - 从 `9.1.0.20250807` 起，`Delete` 返回的 `SuccessEntitys[].Number` 可以直接信任，无需用 `Id` 反查。
 
 ## 二开流程
@@ -72,11 +72,11 @@ whenToUse: >-
 
 ## 常见错误
 
-- `IsSuccess=false` 且 `Message` 提示缺少字段或数据：补全必填字段，核对 `FormId`、字段名。
+- `IsSuccess=false` 且 `Message` 提示缺少字段或数据：补全必填字段，核对 `FormId` 和字段名。
 - 认证失败：检查 `acctId`、用户名密码（`user`）或 `appId`、`appSecret` 加集成用户名（`app`），确认 WebAPI 已启用、账号未锁定。
 - **2022-11-29 之后开通、产品版本 V8.1+ 的公有云租户**：金蝶不再接受账号密码登录，必须改用 `app`（第三方系统登录授权）模式，并先把调用方出口 IP 加入「第三方系统登录授权」白名单。
 - 查询返回空集但应有数据：先查权限（V9.1 无权限可能表现为空结果），再查 `filter` 与 `FieldKeys`。
-- 单据状态不允许该操作：检查 `FDocumentStatus` 与状态机顺序。
+- 单据状态不允许该操作：检查 `FDocumentStatus` 和当前单据类型允许的操作。
 - 保存或提交超时后不要盲目重发：先按单据编号回查是否已落库。
 
 具体字段或校验报错，优先用 `kingdee_query` 在目标账套核对，不要凭常识猜测。

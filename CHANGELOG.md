@@ -4,6 +4,31 @@ English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/CHANGE
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
+## [0.24.0] - 2026-12-07
+
+**DeepSeek Harness 0.2.3-alpha.4 alignment** — dependency and documentation release. Plugin API, configuration fields and tenant behavior are unchanged.
+
+### Changed
+
+- Moved every `@deepseek-ai/dsh-*` devDependency from `0.2.3-alpha.3` to `0.2.3-alpha.4`.
+- Moved `@deepseek-ai/cordis` to `4.2.0-alpha.3` and `@deepseek-ai/schemastery` to `3.20.0-alpha.3`.
+- Kept `engines.dsh` at `>=0.1.7-alpha.2 <0.3.0`; `engines.node` stays `^24.22.3 || >=26.13.1`.
+- Refreshed the lockfile and workspace supply-chain exemptions for the new package set.
+
+### Documentation
+
+- Updated current-version and DSH-baseline references to `0.24.0` / `0.2.3-alpha.4`.
+- Rewrote the English and Chinese guides in plain, concise language.
+- Updated the README and USAGE tool descriptions; clarified document status values in the `kingdee-bos` skill.
+
+### Verification
+
+- `pnpm typecheck` clean.
+- `pnpm build` clean, including the browser bundle.
+- `pnpm test`: 15 tests passing.
+- `node scripts/check-docs-language.ts` clean.
+- No live profile boot or Kingdee tenant verification was performed.
+
 ## [0.23.0] - 2026-12-01
 
 **DeepSeek Harness 0.2.3-alpha.3 alignment** — dependency and documentation release. Plugin API, configuration fields and tenant behavior are unchanged.
@@ -134,7 +159,7 @@ The audit compared the packages this plugin actually consumes rather than readin
 - `node scripts/check-docs-language.ts` passing with zero language or switcher violations across all document pairs.
 - `0.2.2-rc.2` line (`cordis` 4.1.0 / `schemastery` 3.19.0): `tsc -p tsconfig.json --noEmit` clean, `npm run build` clean, `npm test` 15/15 pass.
 - `0.2.2-rc.1` line (`cordis` 4.1.0 / `schemastery` 3.19.0): the same three checks clean, 15/15 pass.
-- Not verified: a live boot into a real 0.2.2-rc.2 or 0.2.2-rc.1 profile, the host's own plugin compatibility check (it needs a real profile), and — as always — no live Kingdee tenant.
+- Not verified: a live boot into a real 0.2.2-rc.2 or 0.2.2-rc.1 profile, the host's own plugin compatibility check (it needs a real profile), and no live Kingdee tenant.
 
 ## [0.18.0] - 2026-11-05
 
@@ -170,7 +195,7 @@ The audit compared the packages this plugin actually consumes rather than readin
 - `node scripts/check-docs-language.ts` passing with zero language or switcher violations across all document pairs.
 - `0.2.2-rc.1` line (`cordis` 4.1.0 / `schemastery` 3.19.0): `tsc -p tsconfig.json --noEmit` clean, `npm run build` clean, `npm test` 15/15 pass.
 - `0.2.1-rc.5` line (`cordis` 4.0.5 / `schemastery` 3.18.5): the same three checks clean, 15/15 pass.
-- Not verified: a live boot into a real 0.2.2-rc.1 or 0.2.1-rc.5 profile, the host's own plugin compatibility check (it needs a real profile), and — as always — no live Kingdee tenant.
+- Not verified: a live boot into a real 0.2.2-rc.1 or 0.2.1-rc.5 profile, the host's own plugin compatibility check (it needs a real profile), and no live Kingdee tenant.
 
 ## [0.17.0] - 2026-11-02
 
@@ -325,7 +350,7 @@ The seam-by-seam comparison was made by building against rc.5, not by reading re
 ### Changed
 
 - **Harness alignment.** Every `@deepseek-ai/dsh-*` devDependency moves from `0.2.0-rc.1` to `0.2.0-rc.2`, and the lockfile is regenerated against 0.2.0-rc.2; `@deepseek-ai/cordis` stays `^4.0.4` and `@deepseek-ai/schemastery` stays `^3.18.4`.
-- **Peer ranges are unchanged.** They stay `>=0.1.7-alpha.2 <0.3.0`, the range 0.11.0 widened, so this release is **not** a mandatory upgrade: `dsh-kingdee@0.11.1` is still admitted on DeepSeek Harness 0.2.0-rc.2. 0.12.0 is the version verified against 0.2.0-rc.2 and aligned with its development dependencies.
+- **Peer ranges are unchanged.** They stay `>=0.1.7-alpha.2 <0.3.0`, the range widened in 0.11.0, so this release is **not** a mandatory upgrade: `dsh-kingdee@0.11.1` is still admitted on DeepSeek Harness 0.2.0-rc.2. 0.12.0 is the version verified against 0.2.0-rc.2 and aligned with its development dependencies.
 - **Supply-chain gate.** The workspace file now exempts the 0.2.0-rc.2 package set from pnpm's minimum-release-age gate, which otherwise rejects DSH's continuously published prereleases.
 - **Source change.** None. No file under `src/`, `test/`, `scripts/`, `.github/`, `skills/`, `cordis.patch.yml` or the build configuration changed, and no configuration field moved: the plugin behaves exactly as 0.11.1.
 
@@ -636,6 +661,7 @@ Initial release.
 - The platform-plugin layer (server-side C# form/list plugins, UI layout) is **not** reachable through the WebAPI and is documented as an explicit boundary in the `kingdee-bos` skill.
 - The DSH host/plugin half is compiled inside a DSH profile (its `@deepseek-ai/*` peers resolve there); only `kd-core` is built and tested standalone.
 
+[0.24.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.24.0
 [0.23.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.23.0
 [0.22.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.22.0
 [0.21.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.21.0

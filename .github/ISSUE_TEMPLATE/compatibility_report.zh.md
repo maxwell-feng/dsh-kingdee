@@ -38,4 +38,4 @@ assignees: ""
 > 登录报文键为 `acctID`。若某表单或基础资料在本版本表现不同，请说明。
 
 ## 参考
-> 可关联 `docs/RELEASE.zh.md` 或 README 的"已知限制"。
+> 可关联 `docs/RELEASE.zh.md` 或 `README.zh.md#金蝶-v91-注意事项` 中的账套注意事项。
