@@ -36,6 +36,15 @@ Set the connection in **Plugins → Kingdee Cloud Starry Sky**, or in `cordis.ym
 
 Set `DSH_KINGDEE_USER` and `DSH_KINGDEE_PASSWORD` in the environment, or store them under `refs:` in `$DSH_HOME/.credentials.yaml`. See [CONFIG.md](docs/CONFIG.md) for app mode, all fields, credential references and host rules.
 
+## Upgrade and uninstall
+
+```sh
+dsh plugin --profile web add dsh-kingdee@latest   # upgrade
+dsh plugin --profile web remove dsh-kingdee        # uninstall
+```
+
+Restart the profile after either command.
+
 ## Tools
 
 | Tool | Purpose |
@@ -66,13 +75,9 @@ Parameters and examples are in [USAGE.md](docs/USAGE.md).
 
 ## Documentation
 
-- [INSTALL.md](docs/INSTALL.md) — installation and first connection
 - [CONFIG.md](docs/CONFIG.md) — fields, auth modes, credentials, host filter
 - [USAGE.md](docs/USAGE.md) — tool reference
-- [UPDATE.md](docs/UPDATE.md) — upgrading
-- [UNINSTALL.md](docs/UNINSTALL.md) — removal
 - [CHANGELOG.md](docs/CHANGELOG.md) — release history
-- [docs/RELEASE.md](./docs/RELEASE.md) — current release notes
 
 ## License
 

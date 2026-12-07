@@ -30,13 +30,15 @@ jobs:
         id: tag
         run: echo "tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
       - name: Compose the bilingual release body
-        # One release body carrying both languages: the English notes followed by
-        # the Chinese notes, each staying a complete document of its own.
+        # One release body carrying both languages. Each side is the newest
+        # CHANGELOG entry, the single source of release notes.
         run: |
+          tag="${GITHUB_REF#refs/tags/}"
           {
-            cat docs/RELEASE.md
+            printf '# Release notes — %s\n\n' "$tag"
+            awk '/^## \[/{n++} n==1{print} n==2{exit}' docs/CHANGELOG.md
             printf '\n---\n\n'
-            cat docs/RELEASE.zh.md
+            awk '/^## \[/{n++} n==1{print} n==2{exit}' docs/CHANGELOG.zh.md
           } > "$RUNNER_TEMP/release-body.md"
       - name: Create release
         uses: softprops/action-gh-release@v2

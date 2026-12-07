@@ -1,6 +1,6 @@
 # dsh-kingdee composition layer.
 #
-# Applied when a DSH profile lists the dsh-kingdee bundle (see docs/INSTALL.md).
+# Applied when a DSH profile lists the dsh-kingdee bundle (see README.md).
 # The row mounts the plugin so it can register its typed tool set and wire the
 # credential references. Since DSH 0.1.7 there is no settings registration here:
 # the Host reads the `Config` schema the plugin exports and serves this row's
