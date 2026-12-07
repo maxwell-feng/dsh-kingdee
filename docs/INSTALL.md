@@ -1,6 +1,6 @@
 # Installation
 
-English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/INSTALL.zh.md)
+English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/INSTALL.zh.md)
 
 Install **dsh-kingdee** 0.24.0 (DSH baseline 0.2.3-alpha.4) in a DeepSeek Harness profile.
 

@@ -13,10 +13,10 @@ contact_links:
     url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/README.zh.md
     about: 项目说明与快速开始
   - name: INSTALL (English)
-    url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/INSTALL.md
+    url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/INSTALL.md
     about: Setup, credentials, and connection
   - name: 安装与配置（中文）
-    url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/INSTALL.zh.md
+    url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/INSTALL.zh.md
     about: 安装与连接配置，含密钥设置
   - name: RELEASE (English)
     url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/RELEASE.md

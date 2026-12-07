@@ -1,6 +1,6 @@
 # Uninstall
 
-English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/UNINSTALL.zh.md)
+English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/UNINSTALL.zh.md)
 
 Remove **dsh-kingdee** 0.24.0 from a DSH profile.
 

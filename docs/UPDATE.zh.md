@@ -1,6 +1,6 @@
 # 更新指南
 
-[英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/UPDATE.md) | 中文
+[英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/UPDATE.md) | 中文
 
 在 DSH profile 中升级 **dsh-kingdee**。当前版本为 0.24.0，DSH 基线为 0.2.3-alpha.4。
 

@@ -1,6 +1,6 @@
 # Configuration
 
-English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/CONFIG.zh.md)
+English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/CONFIG.zh.md)
 
 `dsh-kingdee` 0.24.0 on DeepSeek Harness (DSH) 0.2.3-alpha.4. Configuration is live: each operation reads the current values, so saved edits apply without a restart. The profile row id is normally `kingdee`.
 
@@ -74,4 +74,4 @@ Most fields are editable in **Plugins → Kingdee Cloud Starry Sky**; `mock` and
         timeoutMs: 30000
 ```
 
-For `app` mode, set `authMode: "app"`, `appId`, `appSecretRef` and `userNameRef`. Target version and tenant notes are in [README.md](./README.md#kingdee-v91-notes).
+For `app` mode, set `authMode: "app"`, `appId`, `appSecretRef` and `userNameRef`. Target version and tenant notes are in [README.md](../README.md#kingdee-v91-notes).
