@@ -1,6 +1,6 @@
 # 使用说明
 
-[英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/USAGE.md) | 中文
+[英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/USAGE.md) | 中文
 
 `dsh-kingdee` 0.24.0（DSH 基线 0.2.3-alpha.4）的全部 `kingdee_*` 工具参考。
 

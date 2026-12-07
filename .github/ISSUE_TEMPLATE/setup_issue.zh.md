@@ -46,8 +46,8 @@ assignees: ""
 ```
 
 ## 你已经确认过
-- [ ] 凭据已按配置引用的键名保存（详见 `CONFIG.zh.md`）
-- [ ] 租户域名通过字面量主机过滤（不是 localhost、环回或私网字面量；不解析 DNS；见 `CONFIG.zh.md`）
+- [ ] 凭据已按配置引用的键名保存（详见 `docs/CONFIG.zh.md`）
+- [ ] 租户域名通过字面量主机过滤（不是 localhost、环回或私网字面量；不解析 DNS；见 `docs/CONFIG.zh.md`）
 - [ ] `mock` 模式下插件能正常加载，说明插件本身没问题
 - [ ] DNS 与 DSH 前方的代理都能访问租户域名
 

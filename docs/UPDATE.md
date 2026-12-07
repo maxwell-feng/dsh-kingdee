@@ -1,6 +1,6 @@
 # Upgrade
 
-English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/UPDATE.zh.md)
+English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/UPDATE.zh.md)
 
 Upgrade **dsh-kingdee** in a DSH profile. The current release is 0.24.0 on DSH baseline 0.2.3-alpha.4.
 

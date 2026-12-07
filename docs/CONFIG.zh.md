@@ -1,6 +1,6 @@
 # 配置指南
 
-[英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/CONFIG.md) | 中文
+[英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/CONFIG.md) | 中文
 
 `dsh-kingdee` 0.24.0 在 DeepSeek Harness（DSH）0.2.3-alpha.4 上的配置。配置即时生效：每次操作读取当前值，保存修改后无需重启。Profile 行 id 通常为 `kingdee`。
 
@@ -74,4 +74,4 @@
         timeoutMs: 30000
 ```
 
-`app` 模式另设 `authMode: "app"`、`appId`、`appSecretRef` 和 `userNameRef`。目标版本与账套注意事项见 [README.zh.md](./README.zh.md#金蝶-v91-注意事项)。
+`app` 模式另设 `authMode: "app"`、`appId`、`appSecretRef` 和 `userNameRef`。目标版本与账套注意事项见 [README.zh.md](../README.zh.md#金蝶-v91-注意事项)。

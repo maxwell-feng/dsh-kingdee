@@ -1,6 +1,6 @@
 # 安装说明
 
-[英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/INSTALL.md) | 中文
+[英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/INSTALL.md) | 中文
 
 在 DeepSeek Harness（DSH）profile 中安装 **dsh-kingdee** 0.24.0（DSH 基线 0.2.3-alpha.4）。
 

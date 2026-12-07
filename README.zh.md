@@ -34,7 +34,7 @@ dsh plugin --profile web add dsh-kingdee
         authMode: "user"
 ```
 
-在环境中设置 `DSH_KINGDEE_USER` 和 `DSH_KINGDEE_PASSWORD`，或在 `$DSH_HOME/.credentials.yaml` 的 `refs:` 下保存。`app` 模式、全部字段、凭据引用和主机规则见 [CONFIG.zh.md](./CONFIG.zh.md)。
+在环境中设置 `DSH_KINGDEE_USER` 和 `DSH_KINGDEE_PASSWORD`，或在 `$DSH_HOME/.credentials.yaml` 的 `refs:` 下保存。`app` 模式、全部字段、凭据引用和主机规则见 [CONFIG.zh.md](docs/CONFIG.zh.md)。
 
 ## 工具
 
@@ -55,7 +55,7 @@ dsh plugin --profile web add dsh-kingdee
 | `kingdee_logout` | 退出当前会话 |
 | `kingdee_list_datacenters` | 列出基址下的数据中心 |
 
-入参和示例见 [USAGE.zh.md](./USAGE.zh.md)。
+入参和示例见 [USAGE.zh.md](docs/USAGE.zh.md)。
 
 ## 金蝶 V9.1 注意事项
 
@@ -66,12 +66,12 @@ dsh plugin --profile web add dsh-kingdee
 
 ## 文档
 
-- [INSTALL.zh.md](./INSTALL.zh.md) — 安装与首次连接
-- [CONFIG.zh.md](./CONFIG.zh.md) — 字段、认证模式、凭据与主机过滤
-- [USAGE.zh.md](./USAGE.zh.md) — 工具说明
-- [UPDATE.zh.md](./UPDATE.zh.md) — 升级
-- [UNINSTALL.zh.md](./UNINSTALL.zh.md) — 卸载
-- [CHANGELOG.zh.md](./CHANGELOG.zh.md) — 版本历史
+- [INSTALL.zh.md](docs/INSTALL.zh.md) — 安装与首次连接
+- [CONFIG.zh.md](docs/CONFIG.zh.md) — 字段、认证模式、凭据与主机过滤
+- [USAGE.zh.md](docs/USAGE.zh.md) — 工具说明
+- [UPDATE.zh.md](docs/UPDATE.zh.md) — 升级
+- [UNINSTALL.zh.md](docs/UNINSTALL.zh.md) — 卸载
+- [CHANGELOG.zh.md](docs/CHANGELOG.zh.md) — 版本历史
 - [docs/RELEASE.zh.md](./docs/RELEASE.zh.md) — 当前版本发行说明
 
 ## 许可证

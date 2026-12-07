@@ -47,7 +47,7 @@ assignees: ""
 
 ## What you already checked
 - [ ] The credential reference in config matches the stored key
-- [ ] The tenant host passes the literal-host filter (not localhost, loopback or a private literal; DNS is not resolved; see CONFIG.md)
+- [ ] The tenant host passes the literal-host filter (not localhost, loopback or a private literal; DNS is not resolved; see docs/CONFIG.md)
 - [ ] `mock` mode works, so the plugin itself loads
 - [ ] DNS and any proxy in front of DSH can reach the tenant host
 

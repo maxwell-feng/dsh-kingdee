@@ -1,6 +1,6 @@
 # 更新日志
 
-[英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/CHANGELOG.md) | 中文
+[英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/CHANGELOG.md) | 中文
 
 **dsh-kingdee** 的所有关键版本演进记录均归档于此。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，并严格遵循 [语义化版本规范](https://semver.org/lang/zh-CN/)。
 

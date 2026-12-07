@@ -34,7 +34,7 @@ Set the connection in **Plugins → Kingdee Cloud Starry Sky**, or in `cordis.ym
         authMode: "user"
 ```
 
-Set `DSH_KINGDEE_USER` and `DSH_KINGDEE_PASSWORD` in the environment, or store them under `refs:` in `$DSH_HOME/.credentials.yaml`. See [CONFIG.md](./CONFIG.md) for app mode, all fields, credential references and host rules.
+Set `DSH_KINGDEE_USER` and `DSH_KINGDEE_PASSWORD` in the environment, or store them under `refs:` in `$DSH_HOME/.credentials.yaml`. See [CONFIG.md](docs/CONFIG.md) for app mode, all fields, credential references and host rules.
 
 ## Tools
 
@@ -55,7 +55,7 @@ Set `DSH_KINGDEE_USER` and `DSH_KINGDEE_PASSWORD` in the environment, or store t
 | `kingdee_logout` | Log out of the current session |
 | `kingdee_list_datacenters` | List data centers at the base URL |
 
-Parameters and examples are in [USAGE.md](./USAGE.md).
+Parameters and examples are in [USAGE.md](docs/USAGE.md).
 
 ## Kingdee V9.1 notes
 
@@ -66,12 +66,12 @@ Parameters and examples are in [USAGE.md](./USAGE.md).
 
 ## Documentation
 
-- [INSTALL.md](./INSTALL.md) — installation and first connection
-- [CONFIG.md](./CONFIG.md) — fields, auth modes, credentials, host filter
-- [USAGE.md](./USAGE.md) — tool reference
-- [UPDATE.md](./UPDATE.md) — upgrading
-- [UNINSTALL.md](./UNINSTALL.md) — removal
-- [CHANGELOG.md](./CHANGELOG.md) — release history
+- [INSTALL.md](docs/INSTALL.md) — installation and first connection
+- [CONFIG.md](docs/CONFIG.md) — fields, auth modes, credentials, host filter
+- [USAGE.md](docs/USAGE.md) — tool reference
+- [UPDATE.md](docs/UPDATE.md) — upgrading
+- [UNINSTALL.md](docs/UNINSTALL.md) — removal
+- [CHANGELOG.md](docs/CHANGELOG.md) — release history
 - [docs/RELEASE.md](./docs/RELEASE.md) — current release notes
 
 ## License

@@ -1,6 +1,6 @@
 # 卸载说明
 
-[英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/UNINSTALL.md) | 中文
+[英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/UNINSTALL.md) | 中文
 
 从 DSH profile 中移除 **dsh-kingdee** 0.24.0。
 
