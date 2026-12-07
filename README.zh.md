@@ -36,6 +36,15 @@ dsh plugin --profile web add dsh-kingdee
 
 在环境中设置 `DSH_KINGDEE_USER` 和 `DSH_KINGDEE_PASSWORD`，或在 `$DSH_HOME/.credentials.yaml` 的 `refs:` 下保存。`app` 模式、全部字段、凭据引用和主机规则见 [CONFIG.zh.md](docs/CONFIG.zh.md)。
 
+## 升级与卸载
+
+```sh
+dsh plugin --profile web add dsh-kingdee@latest   # 升级
+dsh plugin --profile web remove dsh-kingdee        # 卸载
+```
+
+执行任一命令后重启 profile。
+
 ## 工具
 
 | 工具 | 作用 |
@@ -66,13 +75,9 @@ dsh plugin --profile web add dsh-kingdee
 
 ## 文档
 
-- [INSTALL.zh.md](docs/INSTALL.zh.md) — 安装与首次连接
 - [CONFIG.zh.md](docs/CONFIG.zh.md) — 字段、认证模式、凭据与主机过滤
 - [USAGE.zh.md](docs/USAGE.zh.md) — 工具说明
-- [UPDATE.zh.md](docs/UPDATE.zh.md) — 升级
-- [UNINSTALL.zh.md](docs/UNINSTALL.zh.md) — 卸载
 - [CHANGELOG.zh.md](docs/CHANGELOG.zh.md) — 版本历史
-- [docs/RELEASE.zh.md](./docs/RELEASE.zh.md) — 当前版本发行说明
 
 ## 许可证
 

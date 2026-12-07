@@ -13,14 +13,14 @@ contact_links:
     url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/README.zh.md
     about: 项目说明与快速开始
   - name: INSTALL (English)
-    url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/INSTALL.md
-    about: Setup, credentials, and connection
+    url: https://github.com/maxwell-feng/dsh-kingdee#install
+    about: Quick install and minimal connection setup
   - name: 安装与配置（中文）
-    url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/INSTALL.zh.md
-    about: 安装与连接配置，含密钥设置
-  - name: RELEASE (English)
-    url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/RELEASE.md
-    about: Release notes for the current version
-  - name: 发行说明（中文）
-    url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/RELEASE.zh.md
-    about: 当前版本的发行说明
+    url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/README.zh.md#安装
+    about: 快速安装与最小连接配置
+  - name: CHANGELOG (English)
+    url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/CHANGELOG.md
+    about: Release history
+  - name: 更新日志（中文）
+    url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/CHANGELOG.zh.md
+    about: 版本历史
