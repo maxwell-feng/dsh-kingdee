@@ -2,7 +2,7 @@
 
 English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/CONFIG.zh.md)
 
-`dsh-kingdee` 0.24.0 on DeepSeek Harness (DSH) 0.2.3-alpha.4. Configuration is live: each operation reads the current values, so saved edits apply without a restart. The profile row id is normally `kingdee`.
+Config for `dsh-kingdee` 0.25.0 on DeepSeek Harness (DSH) 0.3.0-rc.2. Configuration is live: each operation reads the current values, so saved edits apply without a restart. The profile row id is normally `kingdee`.
 
 ## Fields
 

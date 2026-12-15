@@ -6,10 +6,10 @@ Kingdee Cloud Starry Sky plugin for [DeepSeek Harness](https://github.com/deepse
 
 ## Requirements
 
-- Plugin 0.24.0; DSH baseline 0.2.3-alpha.4 (released 2026-12-05).
+- Plugin `0.25.0`, verified on DSH `0.3.0-rc.2` (2026-12-14).
 - Kingdee Cloud Starry Sky V9.1 Enterprise Edition (patch PT-163015 → 9.1.0.20250807), compatible with V9.0 and V8.x. Classic WebAPI only; the OpenAPI gateway is not supported.
 - Node.js `^24.22.3 || >=26.13.1`.
-- `engines.dsh`: `>=0.1.7-alpha.2 <0.3.0`.
+- `engines.dsh`: `>=0.1.7-alpha.2 <0.4.0`.
 
 ## Install
 

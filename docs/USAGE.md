@@ -2,7 +2,7 @@
 
 English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/USAGE.zh.md)
 
-Reference for all `kingdee_*` tools in `dsh-kingdee` 0.24.0 (DSH baseline 0.2.3-alpha.4).
+`dsh-kingdee` 0.25.0, verified on DSH 0.3.0-rc.2. Reference for all `kingdee_*` tools.
 
 ## Conventions
 

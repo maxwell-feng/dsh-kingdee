@@ -4,6 +4,29 @@
 
 **dsh-kingdee** 的所有关键版本演进记录均归档于此。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，并严格遵循 [语义化版本规范](https://semver.org/lang/zh-CN/)。
 
+## [0.25.0] - 2026-12-15
+
+适配 DeepSeek Harness 0.3.0-rc.2。仅更新依赖与文档，插件 API、配置字段和账套行为不变。
+
+### 变更
+
+- 全部 `@deepseek-ai/dsh-*` 开发依赖升至 `0.3.0-rc.2`。
+- `@deepseek-ai/cordis` 升至 `4.2.0`，`@deepseek-ai/schemastery` 升至 `3.20.0`。
+- `engines.dsh` 与 DSH peer 依赖范围放宽为 `>=0.1.7-alpha.2 <0.4.0`。
+- 重新生成锁文件，并按新包集合刷新工作区供应链豁免。
+
+### 文档
+
+- 当前版本与 DSH 基线引用更新为 `0.25.0` / `0.3.0-rc.2`。
+- 精简中英文指南。
+- 更新 `kingdee-bos` 技能与 issue 模板，适配指南精简后的文档结构。
+
+### 验证
+
+- 在 DSH 0.3.0-rc.2 上，`pnpm typecheck` 与 `pnpm build`（含浏览器 bundle）通过。
+- `pnpm test`：15 项测试通过。
+- `node scripts/check-docs-language.ts` 通过。
+
 ## [0.24.0] - 2026-12-07
 
 **对齐 DeepSeek Harness 0.2.3-alpha.4**：依赖与文档更新，插件 API、配置字段和账套行为不变。
@@ -678,6 +701,7 @@
 - 平台插件层（服务端 C# 表单/列表插件、UI 布局）**无法**经 WebAPI 触达，已在 `kingdee-bos` 技能中明确记录该边界。
 - DSH host/插件半区需在 DSH profile 内编译（其 `@deepseek-ai/*` peer 在其中解析）；仅 `kd-core` 可独立构建与测试。
 
+[0.25.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.25.0
 [0.24.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.24.0
 [0.23.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.23.0
 [0.22.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.22.0
