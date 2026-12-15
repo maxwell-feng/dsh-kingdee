@@ -21,7 +21,7 @@ DeepSeek Harness 0.3.0-rc.2 compatibility. Dependencies and docs only; plugin AP
 - Tightened the English and Chinese guides.
 - Updated the `kingdee-bos` skill and issue template for the guide cleanup.
 
-### Verified
+### Verification
 
 - `pnpm typecheck` and `pnpm build` pass on DSH 0.3.0-rc.2, including the browser bundle.
 - `pnpm test`: 15 tests pass.
