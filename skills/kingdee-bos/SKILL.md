@@ -10,7 +10,7 @@ whenToUse: >-
 
 # Kingdee BOS 二次开发（kingdee-bos）
 
-本技能提供 **dsh-kingdee** 0.25.0 的领域知识，用于通过 `kingdee_*` 工具做数据层二次开发。工具参数见 `docs/USAGE.zh.md`，安装与配置见 `README.zh.md` 和 `docs/CONFIG.zh.md`。
+本技能提供 **dsh-kingdee** 0.25.0 的领域知识，用于通过 `kingdee_*` 工具做数据层二次开发。工具参数见仓库根目录下的 `docs/USAGE.zh.md`，安装与配置见 `README.zh.md` 和 `docs/CONFIG.zh.md`。
 
 ## 常用 FormId
 
