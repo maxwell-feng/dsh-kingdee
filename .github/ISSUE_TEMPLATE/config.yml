@@ -12,7 +12,7 @@ contact_links:
   - name: 项目说明（中文）
     url: https://github.com/maxwell-feng/dsh-kingdee/blob/main/README.zh.md
     about: 项目说明与快速开始
-  - name: INSTALL (English)
+  - name: Install and setup (English)
     url: https://github.com/maxwell-feng/dsh-kingdee#install
     about: Quick install and minimal connection setup
   - name: 安装与配置（中文）
