@@ -20,7 +20,7 @@ assignees: ""
 - 金蝶产品与版本（例如金蝶云·星空 V9.1）：
 - 版本类型（企业版 / 标准版 / 其它）：
 - 基址域名（Base URL）：
-- 该账套是否只开放 OpenAPI 网关（`https://api.kingdee.com/galaxyapi/`）并要求 API 签名认证？（是 / 否 / 不确定）
+- 该账套是否只开放 OpenAPI 网关（`https://api.kingdee.com/galaxyapi/`）并要求 API 签名认证？（是 / 否 / 不确定）：
 
 ## 认证
 - 认证方式（`user` / `app`）：

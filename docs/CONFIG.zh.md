@@ -2,7 +2,7 @@
 
 [英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/CONFIG.md) | 中文
 
-`dsh-kingdee` 0.25.0（DSH 0.3.0-rc.2）的配置说明。配置即时生效：每次操作读取当前值，保存修改后无需重启。Profile 行 id 通常为 `kingdee`。
+`dsh-kingdee` 0.26.0（DSH 0.3.0-rc.4）的配置说明。配置即时生效：每次操作读取当前值，保存修改后无需重启。Profile 行 id 通常为 `kingdee`。
 
 ## 配置字段
 

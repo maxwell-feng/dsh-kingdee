@@ -2,7 +2,7 @@
 
 English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/CONFIG.zh.md)
 
-Config for `dsh-kingdee` 0.25.0 on DeepSeek Harness (DSH) 0.3.0-rc.2. Configuration is live: each operation reads the current values, so saved edits apply without a restart. The profile row id is normally `kingdee`.
+Config for `dsh-kingdee` 0.26.0 on DeepSeek Harness (DSH) 0.3.0-rc.4. Configuration is live: each operation reads the current values, so saved edits apply without a restart. The profile row id is normally `kingdee`.
 
 ## Fields
 
@@ -51,7 +51,7 @@ Requests are validated before they are sent. Only the literal hostname or IP is 
 
 ## Credentials
 
-Do not store passwords or app secrets in the config. `user` mode needs `DSH_KINGDEE_USER` and `DSH_KINGDEE_PASSWORD`; `app` mode needs `DSH_KINGDEE_APP_SECRET`, with `DSH_KINGDEE_USER` holding the integration user. Set the values in the environment or under `refs:` in `$DSH_HOME/.credentials.yaml`. References resolve per operation, so rotation needs no restart.
+Do not store passwords or app secrets in the config. `user` mode needs `DSH_KINGDEE_USER` and `DSH_KINGDEE_PASSWORD`; `app` mode needs `DSH_KINGDEE_APP_SECRET`, with `DSH_KINGDEE_USER` holding the integration username. Set the values in the environment or under `refs:` in `$DSH_HOME/.credentials.yaml`. References resolve per operation, so rotation needs no restart.
 
 Both login stubs return `{"LoginResultType": 1}` rather than the business envelope; any other value raises `kd/auth-failed`.
 

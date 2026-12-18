@@ -10,7 +10,7 @@ whenToUse: >-
 
 # Kingdee BOS 二次开发（kingdee-bos）
 
-本技能提供 **dsh-kingdee** 0.25.0 的领域知识，用于通过 `kingdee_*` 工具做数据层二次开发。工具参数见仓库根目录下的 `docs/USAGE.zh.md`，安装与配置见 `README.zh.md` 和 `docs/CONFIG.zh.md`。
+本技能提供 **dsh-kingdee** 0.26.0 的领域知识，用于通过 `kingdee_*` 工具做数据层二次开发。工具参数见仓库根目录下的 `docs/USAGE.zh.md`，安装与配置见 `README.zh.md` 和 `docs/CONFIG.zh.md`。
 
 ## 常用 FormId
 
@@ -40,9 +40,9 @@ whenToUse: >-
 
 ## 查询与分页（V9.1）
 
-- **稳定分页**：同时给 `orderString`、`limit`、`startRow`。`orderString` 要包含全序字段（如 `FModifyDate ASC`、`FBillNo ASC`）；不排序会跳行或重复行。
+- **稳定分页**：同时给 `orderString`、`limit`、`startRow`。`orderString` 要包含能唯一确定排序的字段（如 `FModifyDate ASC`、`FBillNo ASC`）；不排序会跳行或重复行。
 - **判断末页**：返回行数小于 `limit` 即到末页，不要依赖总行数。
-- **单页行数**：未指定 `limit` 时请设安全上限（社区经验值约 2000 行/页，官方未公布硬上限）。不要用 `topCount` 做分页。
+- **单页行数**：未指定 `limit` 时请设安全上限（社区经验约 2000 行/页，官方未公布硬上限）。不要用 `topCount` 做分页。
 - **增量同步**：用 `filter` 按修改时间筛选（如 `FModifyDate >= '...'`），比大偏移分页更稳。
 - **FieldKeys 必须真实存在**：不存在的字段标识会导致整次调用失败，而不是该字段为空。先用 `kingdee_query` 小样本核对。
 - **权限**：V9.1 收紧了 WebAPI 外部用户权限；缺权限时可能返回空结果而不是报错。查询意外为空时，先确认集成用户对该 `FormId` 的查询权限。
