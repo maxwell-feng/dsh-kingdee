@@ -2,7 +2,7 @@
 
 [英文](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/USAGE.md) | 中文
 
-`dsh-kingdee` 0.25.0（DSH 0.3.0-rc.2）的全部 `kingdee_*` 工具参考。
+`dsh-kingdee` 0.26.0，已在 DSH 0.3.0-rc.4 验证。全部 `kingdee_*` 工具参考。
 
 ## 调用约定
 
