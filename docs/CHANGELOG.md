@@ -4,6 +4,27 @@ English | [Chinese](https://github.com/maxwell-feng/dsh-kingdee/blob/main/docs/C
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
 
+## [0.27.0] - 2027-01-01
+
+DeepSeek Harness 0.4.1-alpha.2 compatibility. Dependencies and documentation only; plugin API, configuration fields and tenant behavior are unchanged.
+
+### Changed
+
+- Updated every `@deepseek-ai/dsh-*` devDependency to `0.4.1-alpha.2`.
+- Moved `@deepseek-ai/cordis` to `4.3.1-alpha.3` and `@deepseek-ai/schemastery` to `3.21.1-alpha.3`.
+- Widened the DSH range to `>=0.1.7-alpha.2 <0.5.0` in `engines.dsh` and the DSH peerDependencies.
+- Regenerated the lockfile and refreshed the workspace supply-chain exemptions.
+
+### Documentation
+
+- Updated current-version and DSH-baseline references to `0.27.0` / `0.4.1-alpha.2`.
+- Tightened the English and Chinese guides and fixed wording and word-order issues.
+
+### Verification
+
+- `pnpm typecheck`, `pnpm build` and `pnpm test` (15 tests) pass on DSH 0.4.1-alpha.2.
+- `node scripts/check-docs-language.ts` passes.
+
 ## [0.26.0] - 2026-12-19
 
 DeepSeek Harness 0.3.0-rc.4 compatibility. Dependencies and documentation only; plugin API, configuration fields and tenant behavior are unchanged.
@@ -704,6 +725,7 @@ Initial release.
 - The platform-plugin layer (server-side C# form/list plugins, UI layout) is **not** reachable through the WebAPI and is documented as an explicit boundary in the `kingdee-bos` skill.
 - The DSH host/plugin half is compiled inside a DSH profile (its `@deepseek-ai/*` peers resolve there); only `kd-core` is built and tested standalone.
 
+[0.27.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.27.0
 [0.26.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.26.0
 [0.25.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.25.0
 [0.24.0]: https://github.com/maxwell-feng/dsh-kingdee/releases/tag/v0.24.0
